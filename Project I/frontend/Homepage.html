@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Food Ordering System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fff7ec;
+    }
+    header {
+      background: #ff7043;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #ffa270;
+      padding: 10px;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    nav a:hover { color: #222; }
+
+    section {
+      padding: 20px;
+    }
+
+    /* Menu Section */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+
+    }
+    .food {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 10px;
+      transition: transform 0.2s;
+    }
+    .food:hover { transform: scale(1.05); }
+    .food img {
+      width: 28%;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    button {
+      margin-top: 8px;
+      padding: 6px 10px;
+      background: #ff7043;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #ff5722; }
+
+    /* Cart Section */
+    #cart, #checkout {
+      display: none;
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border-bottom: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    /* Checkout Form */
+    form input, form textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🍽️ At Delicious Bites</header>
+
+  <nav>
+    <a onclick="showSection('menu')">Menu</a>
+    <a onclick="showSection('cart')">Cart (<span id='cartCount'>0</span>)</a>
+    <a onclick="showSection('checkout')">Checkout</a>
+  </nav>
+
+  <!-- MENU -->
+  <section id="menu" class="menu">
+    <div class="food">
+      <img src="image1.jpg" alt="Burger" width="50" height="100" alt="Delicious food"> 
+      <h3>Burger</h3>
+      <p>Rs. 250</p>
+      <button onclick="addToCart('Burger',250)">Add to Cart</button>
+    </div>
+
+    <div class="food">
+      <img src="image3.jpg" alt="Pizza">
+      <h3>Pizza</h3>
+      <p>Rs. 500</p>
+      <button onclick="addToCart('Pizza',500)">Add to Cart</button>
+    </div>
+
+    <div class="food">
+      <img src="image4.jpg" alt="Momo">
+      <h3>Momo</h3>
+      <p>Rs. 180</p>
+      <button onclick="addToCart('Momo',180)">Add to Cart</button>
+    </div>
+
+    <div class="food">
+      <img src="image5.jpg" alt="Coca Cola">
+      <h3>Coca Cola</h3>
+      <p>Rs. 70</p>
+      <button onclick="addToCart('Coca Cola',70)">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- CART -->
+  <section id="cart">
+    <h2>🛒 Your Cart</h2>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Price (Rs.)</th><th>Action</th></tr>
+      </thead>
+      <tbody id="cartItems"></tbody>
+    </table>
+    <h3 id="total">Total: Rs. 0</h3>
+    <button onclick="showSection('checkout')">Proceed to Checkout</button>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="checkout">
+    <h2>Checkout Form</h2>
+    <form onsubmit="placeOrder(event)">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="text" id="address" placeholder="Address" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <textarea id="note" placeholder="Any notes..."></textarea>
+      <button type="submit">Place Order</button>
+    </form>
+  </section>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+      alert(name + " added to cart!");
+    }
+
+    function updateCart() {
+      let cartTable = document.getElementById('cartItems');
+      cartTable.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, index) => {
+        cartTable.innerHTML += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.price}</td>
+            <td><button onclick="removeItem(${index})">Remove</button></td>
+          </tr>`;
+        total += item.price;
+      });
+      document.getElementById('total').innerText = "Total: Rs. " + total;
+      document.getElementById('cartCount').innerText = cart.length;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function showSection(id) {
+      document.getElementById('menu').style.display = 'none';
+      document.getElementById('cart').style.display = 'none';
+      document.getElementById('checkout').style.display = 'none';
+      document.getElementById(id).style.display = 'block';
+    }
+
+    function placeOrder(event) {
+      event.preventDefault();
+      if (cart.length === 0) return alert("Your cart is empty!");
+      alert("Thank you, " + document.getElementById('name').value + "! Your order has been placed.");
+      cart = [];
+      updateCart();
+      showSection('menu');
+      event.target.reset();
+    }
+
+    showSection('menu');
+  </script>
+
+</body>
+</html>

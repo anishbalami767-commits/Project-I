@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>At Delicious Bites</title>
+<style>
+  /*PAGE STYLE*/
+  body { font-family: Arial, sans-serif; margin: 0; background: #fff8f2; color: #333; }
+  header { background: #ff7043; color: white; text-align: center; padding: 15px; font-size: 26px; }
+  nav { background: #ffa270; display: flex; justify-content: center; gap: 15px; padding: 10px; }
+  nav a { color: white; text-decoration: none; font-weight: bold; cursor: pointer; }
+  nav a:hover { color: #222; }
+  section { padding: 25px; display: none; text-align: center; }
+  footer { background: #ff7043; color: white; text-align: center; padding: 10px; margin-top: 20px; }
+
+  /*HOME SECTION*/
+  #home {
+    display: block;
+    background: url("image11.jpg") center/cover no-repeat;
+    color: white;
+    padding: 100px 20px;
+  }
+  #home button { 
+    background: #ff7043;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+  }
+  #home button:hover { background: #ff5722; }
+
+  /*MENU*/
+  .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+  .food {
+    background: white; border-radius: 10px; padding: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: 0.3s;
+  }
+  .food:hover { transform: scale(1.05); }
+  .food img { width: 30%; height: 195px; border-radius: 8px; object-fit: cover; }
+  button {
+    background: #ff7043; color: white; border: none; padding: 6px 12px;
+    border-radius: 5px; cursor: pointer;
+  }
+  button:hover { background: #ff5722; }
+
+  /*CART & CHECKOUT */
+  #cart, #checkout {
+    max-width: 600px; margin: auto; background: white; border-radius: 10px;
+    padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { padding: 8px; border-bottom: 1px solid #ccc; }
+
+  form input, form textarea {
+    width: 100%; margin: 8px 0; padding: 8px;
+    border: 1px solid #ccc; border-radius: 5px;
+  }
+
+  /* RATING & FEEDBACK */
+  #feedback { max-width: 500px; margin: 30px auto 0; text-align:center; color:#333; background:rgba(255,255,255,0.8); padding:10px; border-radius:8px; }
+  .star { font-size:2em; cursor:pointer; color:#ccc; margin:0 5px; transition:0.2s; }
+  .star.selected, .star:hover, .star:hover ~ .star { color: gold; }
+  #feedback textarea { width:100%; padding:6px; border-radius:5px; border:1px solid #ccc; margin:10px 0; }
+  #feedback button { padding:6px 12px; border:none; border-radius:5px; background:#ff7043; color:white; cursor:pointer; }
+  #feedback button:hover { background:#ff5722; }
+
+  /* PAYMENT */
+  #payment { max-width: 500px; margin: 20px auto; background: #fff8f2; padding: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: left; }
+  #payment h3 { text-align:center; }
+  #payment label { display:block; margin: 10px 0; cursor:pointer; }
+</style>
+</head>
+
+<body>
+
+<header>🍽️ At Delicious Bites</header>
+
+<nav>
+  <a onclick="show('home')">Home</a>
+  <a onclick="show('menu')">Menu</a>
+  <a onclick="show('about')">About</a>
+  <a onclick="show('contact')">Contact</a>
+  <a onclick="show('cart')">Cart (<span id="count">0</span>)</a>
+  <a onclick="show('checkout')">Checkout</a>
+</nav>
+
+<!--HOME-->
+<section id="home">
+  <h1>Welcome to Delicious Bites 🍕</h1>
+  <p>Delicious food delivered fast to your door!</p>
+  <button onclick="show('menu')">Explore Menu</button>
+
+  <!--RATING & FEEDBACK -->
+  <div id="feedback">
+    <h3>⭐ Rate & Give Feedback</h3>
+    <div>
+      <span class="star" data-value="5">&#9733;</span>
+      <span class="star" data-value="4">&#9733;</span>
+      <span class="star" data-value="3">&#9733;</span>
+      <span class="star" data-value="2">&#9733;</span>
+      <span class="star" data-value="1">&#9733;</span>
+    </div>
+    <textarea id="feedbackText" placeholder="Write your feedback..." rows="3"></textarea>
+    <button onclick="submitFeedback()">Submit Feedback</button>
+  </div>
+</section>
+
+<!--MENU-->
+<section id="menu" class="menu">
+  <div class="food">
+    <img src="image1.jpg" alt="Burger">
+    <h3>Burger</h3><p>Rs. 250</p>
+    <button onclick="addItem('Burger',250)">Add to Cart</button>
+  </div>
+  <div class="food">
+    <img src="image3.jpg" alt="Pizza">
+    <h3>Pizza</h3><p>Rs. 500</p>
+    <button onclick="addItem('Pizza',500)">Add to Cart</button>
+  </div>
+  <div class="food">
+    <img src="image4.jpg" alt="Momo">
+    <h3>Momo</h3><p>Rs. 180</p>
+    <button onclick="addItem('Momo',180)">Add to Cart</button>
+  </div>
+  <div class="food">
+    <img src="image9.jpg" alt="Coca Cola">
+    <h3>Coca Cola</h3><p>Rs. 70</p>
+    <button onclick="addItem('Coca Cola',70)">Add to Cart</button>
+  </div>
+</section>
+
+<!--ABOUT-->
+<section id="about">
+  <h2>👨‍🍳 About Us</h2>
+  <p>We serve the tastiest food with love, speed, and freshness.</p>
+</section>
+
+<!--CONTACT-->
+<section id="contact">
+  <h2>📞 Contact Us</h2>
+  <p>Email: deliciousbites@gmail.com<br>Phone: +977-9840038767<br>Location: Kathmandu, Nepal</p>
+</section>
+
+<!--CART-->
+<section id="cart">
+  <h2>🛒 Your Cart</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Price</th><th>Action</th></tr></thead>
+    <tbody id="cartItems"></tbody>
+  </table>
+  <h3 id="total">Total: Rs. 0</h3>
+
+  <!-- PAYMENT OPTIONS -->
+  <div id="payment">
+    <h3>💳 Payment Method</h3>
+    <label><input type="radio" name="payment" value="esewa"> eSewa</label>
+    <label><input type="radio" name="payment" value="khalti"> Khalti</label>
+    <label><input type="radio" name="payment" value="cod"> Cash on Delivery</label>
+    <button onclick="pay()">Pay Now</button>
+  </div>
+
+  <button onclick="show('checkout')">Proceed to Checkout</button>
+</section>
+
+<!--CHECKOUT-->
+<section id="checkout">
+  <h2>💳 Checkout</h2>
+  <form onsubmit="placeOrder(event)">
+    <input id="name" placeholder="Full Name" required>
+    <input id="address" placeholder="Address" required>
+    <input id="phone" placeholder="Phone Number" required>
+    <textarea id="note" placeholder="Notes..."></textarea>
+    <button type="submit">Place Order</button>
+  </form>
+</section>
+
+<footer>© 2025 At Delicious Bites | All Rights Reserved</footer>
+
+<script>
+let cart = [], rating=0;
+
+// Show section
+function show(id){ document.querySelectorAll('section').forEach(s=>s.style.display='none'); document.getElementById(id).style.display='block'; }
+
+// Cart functions
+function addItem(n,p){ cart.push({name:n,price:p}); updateCart(); alert(`${n} added to cart!`); }
+function updateCart(){ let list=document.getElementById('cartItems'),t=0; list.innerHTML=''; cart.forEach((x,i)=>{ t+=x.price; list.innerHTML+=`<tr><td>${x.name}</td><td>${x.price}</td><td><button onclick="removeItem(${i})">X</button></td></tr>`; }); totalEl('total',`Total: Rs. ${t}`); totalEl('count',cart.length); }
+const totalEl=(id,val)=>document.getElementById(id).innerText=val;
+function removeItem(i){ cart.splice(i,1); updateCart(); }
+function placeOrder(e){ e.preventDefault(); if(!cart.length)return alert('Your cart is empty!'); alert(`Thank you ${name.value}! Your order has been placed.`); cart=[]; updateCart(); show('home'); e.target.reset(); }
+
+// Feedback
+const stars=[...document.querySelectorAll('#feedback .star')];
+stars.forEach(s=>{ s.onclick=()=>highlightStars(rating=s.dataset.value); s.onmouseover=()=>highlightStars(s.dataset.value); s.onmouseout=()=>highlightStars(rating); });
+function highlightStars(r){ stars.forEach(s=>s.classList.toggle('selected',s.dataset.value<=r)); }
+function submitFeedback(){ const t=document.getElementById('feedbackText').value.trim(); if(!rating) return alert('Select rating!'); if(!t) return alert('Write feedback!'); alert(`Thanks!\nRating: ${rating} ⭐\nComment: ${t}`); rating=0; highlightStars(rating); document.getElementById('feedbackText').value=''; }
+
+// Payment
+function pay(){
+  const method = document.querySelector('input[name="payment"]:checked');
+  if(!method) return alert('Select a payment method!');
+  alert(`Payment method: ${method.value.toUpperCase()}\nTotal: ${document.getElementById('total').innerText}`);
+}
+</script>
+
+</body>
+</html>
